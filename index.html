@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Details Registration</title>
+  <meta name="description" content="A premium, interactive multi-step personal details registration form. Built with modern UI design and glassmorphic aesthetics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Decorative Elements -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span class="brand-name">IdentityHub</span>
+      </div>
+      
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+        <!-- Sun Icon -->
+        <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main-card">
+      <!-- Form Progress Stepper -->
+      <nav class="stepper" aria-label="Registration Progress">
+        <div class="step-item active" data-step="1">
+          <div class="step-circle">1</div>
+          <span class="step-label">Basics</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" data-step="2">
+          <div class="step-circle">2</div>
+          <span class="step-label">Address</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" data-step="3">
+          <div class="step-circle">3</div>
+          <span class="step-label">Preferences</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" data-step="4">
+          <div class="step-circle">4</div>
+          <span class="step-label">Review</span>
+        </div>
+      </nav>
+
+      <!-- Registration Form -->
+      <form id="registration-form" novalidate>
+        
+        <!-- Step 1: Basics -->
+        <section class="form-step-panel active" data-step="1" aria-labelledby="step-1-title">
+          <h2 id="step-1-title" class="step-title">Personal Information</h2>
+          <p class="step-subtitle">Let's start with your basic profile details and photo.</p>
+
+          <!-- Profile Photo Upload -->
+          <div class="profile-upload-container">
+            <div class="profile-preview-wrapper" id="profile-preview-wrapper">
+              <img id="profile-img-preview" src="" alt="Profile Preview" class="profile-img-preview hidden">
+              <div class="profile-placeholder" id="profile-placeholder">
+                <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Upload Photo</span>
+              </div>
+              <div class="upload-overlay">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="upload-meta">
+              <label for="profile-pic" class="custom-file-upload">Choose Image File</label>
+              <input type="file" id="profile-pic" name="profilePic" accept="image/*" class="file-input-hidden">
+              <p class="file-rules">Supports JPG, PNG or GIF. Max 2MB.</p>
+              <span id="profile-pic-error" class="error-msg" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- Form Grid -->
+          <div class="form-grid">
+            <div class="form-group">
+              <input type="text" id="full-name" name="fullName" placeholder=" " required autocomplete="name">
+              <label for="full-name">Full Name</label>
+              <span class="focus-border"></span>
+              <span id="full-name-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
+              <label for="email">Email Address</label>
+              <span class="focus-border"></span>
+              <span id="email-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <input type="tel" id="phone" name="phone" placeholder=" " required autocomplete="tel">
+              <label for="phone">Phone Number</label>
+              <span class="focus-border"></span>
+              <span id="phone-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <input type="date" id="dob" name="dob" placeholder=" " required autocomplete="bday">
+              <label for="dob" class="fixed-label">Date of Birth</label>
+              <span class="focus-border"></span>
+              <span id="dob-error" class="error-msg" role="alert"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Address Details -->
+        <section class="form-step-panel" data-step="2" aria-labelledby="step-2-title">
+          <h2 id="step-2-title" class="step-title">Location & Address</h2>
+          <p class="step-subtitle">Please provide your contact and residential address details.</p>
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <input type="text" id="street" name="street" placeholder=" " required autocomplete="street-address">
+              <label for="street">Street Address</label>
+              <span class="focus-border"></span>
+              <span id="street-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <input type="text" id="city" name="city" placeholder=" " required autocomplete="address-level2">
+              <label for="city">City</label>
+              <span class="focus-border"></span>
+              <span id="city-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <input type="text" id="state" name="state" placeholder=" " required autocomplete="address-level1">
+              <label for="state">State / Province</label>
+              <span class="focus-border"></span>
+              <span id="state-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <input type="text" id="zipcode" name="zipcode" placeholder=" " required autocomplete="postal-code">
+              <label for="zipcode">ZIP / Postal Code</label>
+              <span class="focus-border"></span>
+              <span id="zipcode-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group custom-select-group">
+              <select id="country" name="country" required autocomplete="country">
+                <option value="" disabled selected hidden></option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+                <option value="India">India</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Other">Other</option>
+              </select>
+              <label for="country" class="select-label">Country</label>
+              <span class="focus-border"></span>
+              <span id="country-error" class="error-msg" role="alert"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Preferences & Socials -->
+        <section class="form-step-panel" data-step="3" aria-labelledby="step-3-title">
+          <h2 id="step-3-title" class="step-title">Socials & Preferences</h2>
+          <p class="step-subtitle">Customize how you'd like to interact with the platform.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <input type="url" id="linkedin" name="linkedin" placeholder=" " autocomplete="url">
+              <label for="linkedin">LinkedIn Profile URL</label>
+              <span class="focus-border"></span>
+              <span id="linkedin-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <input type="url" id="github" name="github" placeholder=" " autocomplete="url">
+              <label for="github">GitHub Profile URL</label>
+              <span class="focus-border"></span>
+              <span id="github-error" class="error-msg" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- Custom Radio Buttons for Preferred Notification Mode -->
+          <div class="preferences-section">
+            <h3 class="section-subheading">Preferred Communication Mode</h3>
+            <div class="radio-card-grid">
+              <label class="radio-card">
+                <input type="radio" name="notificationMode" value="Email" checked>
+                <span class="radio-card-content">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span class="radio-title">Email</span>
+                  <span class="radio-desc">Instant digital updates</span>
+                </span>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="notificationMode" value="SMS">
+                <span class="radio-card-content">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                  <span class="radio-title">SMS / Phone</span>
+                  <span class="radio-desc">Direct text notifications</span>
+                </span>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="notificationMode" value="Slack">
+                <span class="radio-card-content">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                  </svg>
+                  <span class="radio-title">Slack DM</span>
+                  <span class="radio-desc">Real-time team chat ping</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Custom Checkbox Controls -->
+          <div class="checkbox-list">
+            <label class="checkbox-container">
+              <input type="checkbox" id="newsletter" name="newsletter" checked>
+              <span class="checkmark"></span>
+              <span class="checkbox-text">Send me monthly newsletters and security logs.</span>
+            </label>
+
+            <label class="checkbox-container">
+              <input type="checkbox" id="agree-terms" name="agreeTerms" required>
+              <span class="checkmark"></span>
+              <span class="checkbox-text">I agree to the <a href="#" class="inline-link" onclick="event.preventDefault()">Terms of Service</a> and <a href="#" class="inline-link" onclick="event.preventDefault()">Privacy Policy</a>.</span>
+            </label>
+            <span id="agree-terms-error" class="error-msg" role="alert"></span>
+          </div>
+        </section>
+
+        <!-- Step 4: Review Details -->
+        <section class="form-step-panel" data-step="4" aria-labelledby="step-4-title">
+          <h2 id="step-4-title" class="step-title">Review & Submit</h2>
+          <p class="step-subtitle">Double check your details before registering your profile.</p>
+
+          <div class="review-box">
+            <!-- Review Section: Basics -->
+            <div class="review-section">
+              <div class="review-header">
+                <h4>Basic Profile</h4>
+                <button type="button" class="btn-edit" data-target-step="1">Edit</button>
+              </div>
+              <div class="review-profile-header">
+                <div class="review-avatar-container">
+                  <img id="review-avatar" src="" alt="Review Avatar" class="review-avatar-img">
+                </div>
+                <div class="review-profile-basics">
+                  <div class="review-item"><span class="review-label">Name:</span> <span id="rev-name" class="review-value">-</span></div>
+                  <div class="review-item"><span class="review-label">Email:</span> <span id="rev-email" class="review-value">-</span></div>
+                  <div class="review-item"><span class="review-label">Phone:</span> <span id="rev-phone" class="review-value">-</span></div>
+                  <div class="review-item"><span class="review-label">Date of Birth:</span> <span id="rev-dob" class="review-value">-</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review Section: Address -->
+            <div class="review-section">
+              <div class="review-header">
+                <h4>Location Details</h4>
+                <button type="button" class="btn-edit" data-target-step="2">Edit</button>
+              </div>
+              <div class="review-grid">
+                <div class="review-item"><span class="review-label">Street Address:</span> <span id="rev-street" class="review-value">-</span></div>
+                <div class="review-item"><span class="review-label">City:</span> <span id="rev-city" class="review-value">-</span></div>
+                <div class="review-item"><span class="review-label">State / Province:</span> <span id="rev-state" class="review-value">-</span></div>
+                <div class="review-item"><span class="review-label">ZIP / Postal Code:</span> <span id="rev-zip" class="review-value">-</span></div>
+                <div class="review-item"><span class="review-label">Country:</span> <span id="rev-country" class="review-value">-</span></div>
+              </div>
+            </div>
+
+            <!-- Review Section: Preferences -->
+            <div class="review-section">
+              <div class="review-header">
+                <h4>Preferences</h4>
+                <button type="button" class="btn-edit" data-target-step="3">Edit</button>
+              </div>
+              <div class="review-grid">
+                <div class="review-item"><span class="review-label">LinkedIn:</span> <span id="rev-linkedin" class="review-value">-</span></div>
+                <div class="review-item"><span class="review-label">GitHub:</span> <span id="rev-github" class="review-value">-</span></div>
+                <div class="review-item"><span class="review-label">Notification Mode:</span> <span id="rev-notifications" class="review-value">-</span></div>
+                <div class="review-item"><span class="review-label">Newsletter Subscription:</span> <span id="rev-newsletter" class="review-value">-</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form Navigation Actions -->
+        <div class="form-actions">
+          <button type="button" id="prev-btn" class="btn btn-secondary hidden">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12,19 5,12 12,5"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+          
+          <button type="button" id="next-btn" class="btn btn-primary">
+            <span>Next Step</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12,5 19,12 12,19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Submit Success Modal / Panel -->
+      <div id="success-panel" class="success-panel hidden" role="dialog" aria-labelledby="success-title">
+        <div class="success-icon-wrapper">
+          <div class="success-ring"></div>
+          <svg class="checkmark-svg" viewBox="0 0 52 52">
+            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+        <h2 id="success-title">Profile Created!</h2>
+        <p>Your personal details have been securely saved. A confirmation email was sent.</p>
+        
+        <div class="submission-summary">
+          <div class="summary-row">
+            <span>Registration ID:</span>
+            <strong id="ref-number">REG-938201</strong>
+          </div>
+          <div class="summary-row">
+            <span>Status:</span>
+            <span class="status-badge">Active</span>
+          </div>
+        </div>
+
+        <button type="button" id="reset-btn" class="btn btn-primary">
+          <span>Create New Entry</span>
+        </button>
+      </div>
+    </main>
+    
+    <footer class="app-footer">
+      <p>&copy; 2026 IdentityHub Inc. All details are encrypted locally using AES-256 equivalent formatting.</p>
+    </footer>
+  </div>
+
+  <!-- JS Implementation -->
+  <script src="script.js"></script>
+</body>
+</html>
